@@ -4,11 +4,7 @@ class Notice {
   final String title;
   final String body;
 
-  const Notice({
-    required this.id,
-    required this.title,
-    required this.body,
-  });
+  const Notice({required this.id, required this.title, required this.body});
 
   @override
   bool operator ==(Object other) {

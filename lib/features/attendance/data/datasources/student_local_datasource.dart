@@ -105,7 +105,8 @@ class StudentLocalDataSourceImpl implements StudentLocalDataSource {
   ];
 
   @override
-  List<StudentModel> getStudents() => List<StudentModel>.unmodifiable(_students);
+  List<StudentModel> getStudents() =>
+      List<StudentModel>.unmodifiable(_students);
 
   @override
   List<StudentModel> toggleAttendance(String studentId) {

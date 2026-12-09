@@ -5,12 +5,7 @@ import '../../domain/entities/notice.dart';
 import '../../domain/usecases/get_notices.dart';
 
 /// Loading status for school notices.
-enum NoticeStatus {
-  initial,
-  loading,
-  success,
-  error,
-}
+enum NoticeStatus { initial, loading, success, error }
 
 /// State management provider for the Notices feature.
 class NoticeProvider extends ChangeNotifier {

@@ -12,31 +12,29 @@ class AppRouter {
   final GoRouter router;
 
   AppRouter({required RoleProvider roleProvider})
-      : router = GoRouter(
-          initialLocation: homePath,
-          refreshListenable: roleProvider,
-          redirect: (context, state) {
-            final isProtectedRoute =
-                state.matchedLocation == feesDefaultersPath;
-            if (isProtectedRoute && !roleProvider.isAdmin) {
-              return '$homePath?accessDenied=true';
-            }
-            return null;
-          },
-          routes: [
-            GoRoute(
-              path: homePath,
-              builder: (context, state) {
-                final denied =
-                    state.uri.queryParameters['accessDenied'] == 'true';
-                return HomeShellScreen(accessDenied: denied);
-              },
-            ),
-            GoRoute(
-              path: feesDefaultersPath,
-              builder: (context, state) =>
-                  const FeesDefaultersReportScreen(),
-            ),
-          ],
-        );
+    : router = GoRouter(
+        initialLocation: homePath,
+        refreshListenable: roleProvider,
+        redirect: (context, state) {
+          final isProtectedRoute = state.matchedLocation == feesDefaultersPath;
+          if (isProtectedRoute && !roleProvider.isAdmin) {
+            return '$homePath?accessDenied=true';
+          }
+          return null;
+        },
+        routes: [
+          GoRoute(
+            path: homePath,
+            builder: (context, state) {
+              final denied =
+                  state.uri.queryParameters['accessDenied'] == 'true';
+              return HomeShellScreen(accessDenied: denied);
+            },
+          ),
+          GoRoute(
+            path: feesDefaultersPath,
+            builder: (context, state) => const FeesDefaultersReportScreen(),
+          ),
+        ],
+      );
 }

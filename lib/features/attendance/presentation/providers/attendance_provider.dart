@@ -27,11 +27,11 @@ class AttendanceProvider extends ChangeNotifier {
     required SearchStudents searchStudents,
     required SaveAttendance saveAttendance,
     required GetSavedAttendance getSavedAttendance,
-  })  : _getStudents = getStudents,
-        _updateAttendance = updateAttendance,
-        _searchStudents = searchStudents,
-        _saveAttendance = saveAttendance,
-        _getSavedAttendance = getSavedAttendance;
+  }) : _getStudents = getStudents,
+       _updateAttendance = updateAttendance,
+       _searchStudents = searchStudents,
+       _saveAttendance = saveAttendance,
+       _getSavedAttendance = getSavedAttendance;
 
   /// Current search query entered by the user.
   String get searchQuery => _searchQuery;
@@ -43,10 +43,12 @@ class AttendanceProvider extends ChangeNotifier {
   int get totalStudents => _students.length;
 
   /// Number of students currently marked present (independent of search filter).
-  int get presentCount => _students.where((student) => student.isPresent).length;
+  int get presentCount =>
+      _students.where((student) => student.isPresent).length;
 
   /// Number of students currently marked absent (independent of search filter).
-  int get absentCount => _students.where((student) => !student.isPresent).length;
+  int get absentCount =>
+      _students.where((student) => !student.isPresent).length;
 
   /// Students matching the current [searchQuery], preserving attendance status.
   List<Student> get filteredStudents =>
@@ -98,7 +100,8 @@ class AttendanceProvider extends ChangeNotifier {
   /// (`yyyy-MM-dd`) and only the IDs of absent students.
   Map<String, dynamic> buildSyncPayload({DateTime? currentDate}) {
     final now = currentDate ?? DateTime.now();
-    final formattedDate = '${now.year.toString().padLeft(4, '0')}-'
+    final formattedDate =
+        '${now.year.toString().padLeft(4, '0')}-'
         '${now.month.toString().padLeft(2, '0')}-'
         '${now.day.toString().padLeft(2, '0')}';
 
@@ -107,10 +110,7 @@ class AttendanceProvider extends ChangeNotifier {
         .map((student) => student.id)
         .toList(growable: false);
 
-    return {
-      'date': formattedDate,
-      'absent_ids': absentIds,
-    };
+    return {'date': formattedDate, 'absent_ids': absentIds};
   }
 
   /// Generates and prints the simulated sync payload to the debug console,

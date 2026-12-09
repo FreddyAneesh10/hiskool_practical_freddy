@@ -6,10 +6,7 @@ import '../../domain/entities/notice.dart';
 class NoticeCard extends StatelessWidget {
   final Notice notice;
 
-  const NoticeCard({
-    super.key,
-    required this.notice,
-  });
+  const NoticeCard({super.key, required this.notice});
 
   @override
   Widget build(BuildContext context) {

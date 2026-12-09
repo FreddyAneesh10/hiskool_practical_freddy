@@ -25,10 +25,12 @@ class Injection {
     Future<SharedPreferences> Function()? prefsProvider,
     bool autoLoadSaved = true,
   }) {
-    final StudentLocalDataSource localDataSource =
-        StudentLocalDataSourceImpl(prefsProvider: prefsProvider);
-    final AttendanceRepository repository =
-        AttendanceRepositoryImpl(localDataSource);
+    final StudentLocalDataSource localDataSource = StudentLocalDataSourceImpl(
+      prefsProvider: prefsProvider,
+    );
+    final AttendanceRepository repository = AttendanceRepositoryImpl(
+      localDataSource,
+    );
 
     final provider = AttendanceProvider(
       getStudents: GetStudents(repository),
@@ -46,13 +48,12 @@ class Injection {
   }
 
   static NoticeProvider createNoticeProvider({http.Client? httpClient}) {
-    final NoticeRemoteDataSource remoteDataSource =
-        NoticeRemoteDataSourceImpl(client: httpClient);
+    final NoticeRemoteDataSource remoteDataSource = NoticeRemoteDataSourceImpl(
+      client: httpClient,
+    );
     final NoticeRepository repository = NoticeRepositoryImpl(remoteDataSource);
 
-    return NoticeProvider(
-      getNotices: GetNotices(repository),
-    );
+    return NoticeProvider(getNotices: GetNotices(repository));
   }
 
   static RoleProvider createRoleProvider() => RoleProvider();

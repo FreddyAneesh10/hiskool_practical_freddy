@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:http/http.dart' as http;
 
@@ -20,7 +19,7 @@ class NoticeRemoteDataSourceImpl implements NoticeRemoteDataSource {
   final http.Client _client;
 
   NoticeRemoteDataSourceImpl({http.Client? client})
-      : _client = client ?? http.Client();
+    : _client = client ?? http.Client();
 
   @override
   Future<List<NoticeModel>> fetchNotices() async {
@@ -48,10 +47,6 @@ class NoticeRemoteDataSourceImpl implements NoticeRemoteDataSource {
           .toList(growable: false);
     } on ApiException {
       rethrow;
-    } on SocketException {
-      throw const ApiException(
-        'No internet connection. Please check your network and try again.',
-      );
     } on TimeoutException {
       throw const ApiException(
         'The request timed out. Please check your connection and retry.',
@@ -66,7 +61,7 @@ class NoticeRemoteDataSourceImpl implements NoticeRemoteDataSource {
       );
     } catch (_) {
       throw const ApiException(
-        'Something went wrong while loading notices. Please try again.',
+        'Unable to connect. Please check your internet connection and try again.',
       );
     }
   }

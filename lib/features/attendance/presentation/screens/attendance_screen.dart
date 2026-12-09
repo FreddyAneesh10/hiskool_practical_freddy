@@ -36,15 +36,12 @@ class AttendanceScreen extends StatelessWidget {
     final message = absentCount == 0
         ? 'All students are present. No absent records to sync.'
         : 'Attendance sync completed: $absentCount absent '
-            '${absentCount == 1 ? 'record' : 'records'} prepared.';
+              '${absentCount == 1 ? 'record' : 'records'} prepared.';
 
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(
-          content: Text(message),
-          behavior: SnackBarBehavior.floating,
-        ),
+        SnackBar(content: Text(message), behavior: SnackBarBehavior.floating),
       );
   }
 
@@ -55,48 +52,53 @@ class AttendanceScreen extends StatelessWidget {
     );
 
     return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const AttendanceSearchField(),
-            const SizedBox(height: 14),
-            const AttendanceSummary(),
-            const SizedBox(height: 12),
-            Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: isSaving
-                        ? null
-                        : () => _handleSaveOffline(context),
-                    icon: isSaving
-                        ? const SizedBox(
-                            width: 16,
-                            height: 16,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : const Icon(Icons.save_alt_rounded, size: 18),
-                    label: const Text('Save Offline'),
-                  ),
+                const AttendanceSearchField(),
+                const SizedBox(height: 14),
+                const AttendanceSummary(),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: isSaving
+                            ? null
+                            : () => _handleSaveOffline(context),
+                        icon: isSaving
+                            ? const SizedBox(
+                                width: 16,
+                                height: 16,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            : const Icon(Icons.save_alt_rounded, size: 18),
+                        label: const Text('Save Offline'),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: FilledButton.icon(
+                        onPressed: () => _handleSyncToServer(context),
+                        icon: const Icon(Icons.cloud_upload_outlined, size: 18),
+                        label: const Text('Sync to Server'),
+                      ),
+                    ),
+                  ],
                 ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: FilledButton.icon(
-                    onPressed: () => _handleSyncToServer(context),
-                    icon: const Icon(Icons.cloud_upload_outlined, size: 18),
-                    label: const Text('Sync to Server'),
-                  ),
-                ),
+                const SizedBox(height: 14),
               ],
             ),
-            const SizedBox(height: 14),
-            const Expanded(
-              child: StudentList(),
-            ),
-          ],
-        ),
+          ),
+          const Expanded(child: StudentList()),
+        ],
       ),
     );
   }

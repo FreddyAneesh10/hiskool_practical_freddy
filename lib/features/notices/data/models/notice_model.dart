@@ -17,10 +17,6 @@ class NoticeModel extends Notice {
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'title': title,
-      'body': body,
-    };
+    return {'id': id, 'title': title, 'body': body};
   }
 }

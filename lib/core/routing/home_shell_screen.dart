@@ -12,10 +12,7 @@ import '../../../features/notices/presentation/screens/notice_screen.dart';
 class HomeShellScreen extends StatefulWidget {
   final bool accessDenied;
 
-  const HomeShellScreen({
-    super.key,
-    this.accessDenied = false,
-  });
+  const HomeShellScreen({super.key, this.accessDenied = false});
 
   @override
   State<HomeShellScreen> createState() => _HomeShellScreenState();
@@ -65,10 +62,7 @@ class _HomeShellScreenState extends State<HomeShellScreen> {
         ],
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
-          child: Divider(
-            height: 1,
-            color: theme.colorScheme.outlineVariant,
-          ),
+          child: Divider(height: 1, color: theme.colorScheme.outlineVariant),
         ),
       ),
       body: Column(
@@ -84,10 +78,7 @@ class _HomeShellScreenState extends State<HomeShellScreen> {
           Expanded(
             child: IndexedStack(
               index: _selectedIndex,
-              children: const [
-                AttendanceScreen(),
-                NoticeScreen(),
-              ],
+              children: const [AttendanceScreen(), NoticeScreen()],
             ),
           ),
         ],
@@ -120,10 +111,7 @@ class _RoleSwitcher extends StatelessWidget {
   final UserRole currentRole;
   final ValueChanged<UserRole> onChanged;
 
-  const _RoleSwitcher({
-    required this.currentRole,
-    required this.onChanged,
-  });
+  const _RoleSwitcher({required this.currentRole, required this.onChanged});
 
   @override
   Widget build(BuildContext context) {
@@ -170,10 +158,7 @@ class _AdminReportStrip extends StatelessWidget {
   final bool isAdmin;
   final VoidCallback onOpenReport;
 
-  const _AdminReportStrip({
-    required this.isAdmin,
-    required this.onOpenReport,
-  });
+  const _AdminReportStrip({required this.isAdmin, required this.onOpenReport});
 
   @override
   Widget build(BuildContext context) {
@@ -246,11 +231,7 @@ class _AccessDeniedBanner extends StatelessWidget {
       color: const Color(0xFFFFF1F2),
       child: Row(
         children: [
-          const Icon(
-            Icons.gpp_bad_rounded,
-            color: Color(0xFFBE123C),
-            size: 20,
-          ),
+          const Icon(Icons.gpp_bad_rounded, color: Color(0xFFBE123C), size: 20),
           const SizedBox(width: 10),
           Expanded(
             child: Text(

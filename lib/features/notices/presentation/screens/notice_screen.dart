@@ -35,7 +35,8 @@ class _NoticeScreenState extends State<NoticeScreen> {
             return const _NoticesLoadingState();
           case NoticeStatus.error:
             return _NoticesErrorState(
-              message: provider.errorMessage ??
+              message:
+                  provider.errorMessage ??
                   'Unable to load school notices right now.',
               onRetry: provider.fetchNotices,
             );
@@ -83,10 +84,7 @@ class _NoticesErrorState extends StatelessWidget {
   final String message;
   final VoidCallback onRetry;
 
-  const _NoticesErrorState({
-    required this.message,
-    required this.onRetry,
-  });
+  const _NoticesErrorState({required this.message, required this.onRetry});
 
   @override
   Widget build(BuildContext context) {

@@ -7,10 +7,10 @@ class FeesDefaultersReportScreen extends StatelessWidget {
 
   static const List<({String name, int rollNo, String amountDue})> _sampleRows =
       [
-    (name: 'Rohan Nair', rollNo: 103, amountDue: '₹ 4,500'),
-    (name: 'Ananya Iyer', rollNo: 106, amountDue: '₹ 3,200'),
-    (name: 'Ishaan Gupta', rollNo: 109, amountDue: '₹ 5,000'),
-  ];
+        (name: 'Rohan Nair', rollNo: 103, amountDue: '₹ 4,500'),
+        (name: 'Ananya Iyer', rollNo: 106, amountDue: '₹ 3,200'),
+        (name: 'Ishaan Gupta', rollNo: 109, amountDue: '₹ 5,000'),
+      ];
 
   @override
   Widget build(BuildContext context) {
@@ -29,10 +29,7 @@ class FeesDefaultersReportScreen extends StatelessWidget {
         title: const Text('Fees Defaulters Report'),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
-          child: Divider(
-            height: 1,
-            color: theme.colorScheme.outlineVariant,
-          ),
+          child: Divider(height: 1, color: theme.colorScheme.outlineVariant),
         ),
       ),
       body: SafeArea(

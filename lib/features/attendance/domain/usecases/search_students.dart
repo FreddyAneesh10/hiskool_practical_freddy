@@ -13,10 +13,10 @@ class SearchStudents {
 
     return List<Student>.unmodifiable(
       students.where((student) {
-        final nameMatches =
-            student.name.toLowerCase().contains(normalizedQuery);
-        final rollMatches =
-            student.rollNo.toString().contains(normalizedQuery);
+        final nameMatches = student.name.toLowerCase().contains(
+          normalizedQuery,
+        );
+        final rollMatches = student.rollNo.toString().contains(normalizedQuery);
         return nameMatches || rollMatches;
       }),
     );

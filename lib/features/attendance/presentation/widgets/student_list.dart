@@ -32,7 +32,7 @@ class StudentList extends StatelessWidget {
 
             if (!isTabletOrDesktop) {
               return ListView.separated(
-                padding: const EdgeInsets.only(bottom: 24),
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
                 itemCount: students.length,
                 separatorBuilder: (_, _) => const SizedBox(height: 12),
                 itemBuilder: (context, index) {
@@ -47,11 +47,12 @@ class StudentList extends StatelessWidget {
               );
             }
 
-            final crossAxisCount =
-                _crossAxisCountForWidth(constraints.maxWidth);
+            final crossAxisCount = _crossAxisCountForWidth(
+              constraints.maxWidth,
+            );
 
             return GridView.builder(
-              padding: const EdgeInsets.only(bottom: 24),
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: crossAxisCount,
                 crossAxisSpacing: 14,

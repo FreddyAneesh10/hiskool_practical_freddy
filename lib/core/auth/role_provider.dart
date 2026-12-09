@@ -1,10 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 /// Supported user roles for role-based navigation and access control.
-enum UserRole {
-  teacher,
-  schoolAdmin,
-}
+enum UserRole { teacher, schoolAdmin }
 
 extension UserRoleX on UserRole {
   String get label {

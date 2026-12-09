@@ -25,10 +25,12 @@ class StudentCard extends StatelessWidget {
     final statusColor = isPresent ? _presentColor : _absentColor;
     final statusBg = isPresent ? _presentBg : _absentBg;
 
-    final hasPhone = student.guardianPhone != null &&
+    final hasPhone =
+        student.guardianPhone != null &&
         student.guardianPhone!.trim().isNotEmpty;
-    final phoneDisplay =
-        hasPhone ? student.guardianPhone! : 'Phone Not Updated';
+    final phoneDisplay = hasPhone
+        ? student.guardianPhone!
+        : 'Phone Not Updated';
 
     return Card(
       elevation: 0,
