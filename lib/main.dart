@@ -9,6 +9,7 @@ import 'features/attendance/presentation/providers/attendance_provider.dart';
 import 'features/notices/presentation/providers/notice_provider.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(const SchoolAttendanceApp());
 }
 

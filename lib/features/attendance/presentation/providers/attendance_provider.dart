@@ -88,7 +88,8 @@ class AttendanceProvider extends ChangeNotifier {
     try {
       await _saveAttendance(_students);
       return true;
-    } catch (_) {
+    } catch (e) {
+      debugPrint('Failed to save attendance offline: $e');
       return false;
     } finally {
       _isSaving = false;
