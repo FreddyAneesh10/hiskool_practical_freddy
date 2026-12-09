@@ -7,8 +7,6 @@ import '../../../core/routing/app_router.dart';
 import '../../../features/attendance/presentation/screens/attendance_screen.dart';
 import '../../../features/notices/presentation/screens/notice_screen.dart';
 
-/// Main application shell hosting Attendance and Notices tabs, Role Switcher,
-/// and navigation to the role-protected Fees Defaulters Report.
 class HomeShellScreen extends StatefulWidget {
   final bool accessDenied;
 

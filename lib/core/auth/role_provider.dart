@@ -1,6 +1,5 @@
 import 'package:flutter/foundation.dart';
 
-/// Supported user roles for role-based navigation and access control.
 enum UserRole { teacher, schoolAdmin }
 
 extension UserRoleX on UserRole {
@@ -14,7 +13,6 @@ extension UserRoleX on UserRole {
   }
 }
 
-/// Manages the active [UserRole] and notifies listeners on role switches.
 class RoleProvider extends ChangeNotifier {
   UserRole _currentRole = UserRole.teacher;
 

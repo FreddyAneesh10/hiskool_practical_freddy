@@ -17,7 +17,6 @@ import '../../features/notices/domain/usecases/get_notices.dart';
 import '../../features/notices/presentation/providers/notice_provider.dart';
 import '../auth/role_provider.dart';
 
-/// Manual dependency injection container for the application.
 class Injection {
   Injection._();
 

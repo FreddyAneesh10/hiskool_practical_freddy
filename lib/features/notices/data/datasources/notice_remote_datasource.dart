@@ -6,12 +6,10 @@ import 'package:http/http.dart' as http;
 import '../../../../core/network/api_exception.dart';
 import '../models/notice_model.dart';
 
-/// Contract for fetching notices from a remote API.
 abstract class NoticeRemoteDataSource {
   Future<List<NoticeModel>> fetchNotices();
 }
 
-/// Remote data source that fetches notices from JSONPlaceholder.
 class NoticeRemoteDataSourceImpl implements NoticeRemoteDataSource {
   static const String _noticesUrl =
       'https://jsonplaceholder.typicode.com/posts?_limit=6';

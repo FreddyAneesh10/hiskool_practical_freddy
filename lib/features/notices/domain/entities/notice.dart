@@ -1,4 +1,3 @@
-/// Domain entity representing a school notice.
 class Notice {
   final int id;
   final String title;

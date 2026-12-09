@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../domain/entities/student.dart';
 
-/// Card displaying an individual student's details and attendance toggle.
 class StudentCard extends StatelessWidget {
   final Student student;
   final VoidCallback onToggleAttendance;

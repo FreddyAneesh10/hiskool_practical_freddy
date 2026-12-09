@@ -4,24 +4,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/student_model.dart';
 
-/// Contract for local student attendance storage.
 abstract class StudentLocalDataSource {
-  /// Returns all stored students.
   List<StudentModel> getStudents();
 
-  /// Toggles the attendance status of the student matching [studentId]
-  /// and returns the updated student list.
   List<StudentModel> toggleAttendance(String studentId);
 
-  /// Serializes and saves [students] to local storage.
   Future<void> saveAttendance(List<StudentModel> students);
 
-  /// Loads saved attendance from local storage, falling back to the default
-  /// student list if no saved data exists or the stored JSON is corrupted.
   Future<List<StudentModel>> getSavedAttendance();
 }
 
-/// In-memory and SharedPreferences-backed local data source for student records.
 class StudentLocalDataSourceImpl implements StudentLocalDataSource {
   static const String attendanceStorageKey = 'saved_attendance_students_v1';
 
@@ -161,7 +153,6 @@ class StudentLocalDataSourceImpl implements StudentLocalDataSource {
         ..addAll(restored);
       return getStudents();
     } catch (_) {
-      // Gracefully fall back to the default dataset if saved JSON is corrupted.
       return getStudents();
     }
   }

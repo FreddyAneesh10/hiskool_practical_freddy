@@ -1,6 +1,5 @@
 import '../../domain/entities/notice.dart';
 
-/// Data-layer model for [Notice] with JSON serialization.
 class NoticeModel extends Notice {
   const NoticeModel({
     required super.id,

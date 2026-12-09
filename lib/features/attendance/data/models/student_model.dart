@@ -1,6 +1,5 @@
 import '../../domain/entities/student.dart';
 
-/// Data-layer model for [Student] with serialization and entity mapping.
 class StudentModel extends Student {
   const StudentModel({
     required super.id,

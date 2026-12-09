@@ -4,7 +4,6 @@ import '../../features/fees_defaulters/presentation/screens/fees_defaulters_repo
 import '../auth/role_provider.dart';
 import 'home_shell_screen.dart';
 
-/// Application route configuration with role-based access guard.
 class AppRouter {
   static const String homePath = '/';
   static const String feesDefaultersPath = '/fees-defaulters';

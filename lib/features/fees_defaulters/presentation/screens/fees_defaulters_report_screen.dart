@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-/// Protected report screen accessible only to the [UserRole.schoolAdmin] role.
 class FeesDefaultersReportScreen extends StatelessWidget {
   const FeesDefaultersReportScreen({super.key});
 

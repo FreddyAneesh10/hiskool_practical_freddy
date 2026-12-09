@@ -6,7 +6,6 @@ import '../widgets/attendance_search_field.dart';
 import '../widgets/attendance_summary.dart';
 import '../widgets/student_list.dart';
 
-/// Teacher Attendance Marking Screen for the school management application.
 class AttendanceScreen extends StatelessWidget {
   const AttendanceScreen({super.key});
 

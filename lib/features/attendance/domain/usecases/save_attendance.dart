@@ -1,7 +1,6 @@
 import '../entities/student.dart';
 import '../repositories/attendance_repository.dart';
 
-/// Use case for persisting student attendance locally.
 class SaveAttendance {
   final AttendanceRepository _repository;
 

@@ -4,7 +4,6 @@ import 'package:provider/provider.dart';
 import '../providers/notice_provider.dart';
 import '../widgets/notice_card.dart';
 
-/// Screen displaying school notices fetched from the REST API.
 class NoticeScreen extends StatefulWidget {
   const NoticeScreen({super.key});
 

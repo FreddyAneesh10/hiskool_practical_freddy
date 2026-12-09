@@ -3,7 +3,6 @@ import 'package:provider/provider.dart';
 
 import '../providers/attendance_provider.dart';
 
-/// Reusable search input for filtering students by name or roll number.
 class AttendanceSearchField extends StatefulWidget {
   const AttendanceSearchField({super.key});
 

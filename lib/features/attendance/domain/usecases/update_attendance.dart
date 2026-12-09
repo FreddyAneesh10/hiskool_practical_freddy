@@ -1,7 +1,6 @@
 import '../entities/student.dart';
 import '../repositories/attendance_repository.dart';
 
-/// Use case for toggling a student's attendance status.
 class UpdateAttendance {
   final AttendanceRepository _repository;
 

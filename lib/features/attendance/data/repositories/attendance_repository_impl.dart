@@ -3,8 +3,6 @@ import '../../domain/repositories/attendance_repository.dart';
 import '../datasources/student_local_datasource.dart';
 import '../models/student_model.dart';
 
-/// Concrete implementation of [AttendanceRepository] backed by
-/// [StudentLocalDataSource].
 class AttendanceRepositoryImpl implements AttendanceRepository {
   final StudentLocalDataSource _localDataSource;
 

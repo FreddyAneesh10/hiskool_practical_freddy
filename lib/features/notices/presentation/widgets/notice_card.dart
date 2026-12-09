@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../domain/entities/notice.dart';
 
-/// Reusable card displaying a single school notice's title and body.
 class NoticeCard extends StatelessWidget {
   final Notice notice;
 

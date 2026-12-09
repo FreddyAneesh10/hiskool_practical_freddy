@@ -1,4 +1,3 @@
-/// Domain entity representing a student in the attendance system.
 class Student {
   final String id;
   final int rollNo;
@@ -14,7 +13,6 @@ class Student {
     this.isPresent = true,
   });
 
-  /// Returns a copy of this student with the specified fields replaced.
   Student copyWith({
     String? id,
     int? rollNo,

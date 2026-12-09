@@ -3,7 +3,6 @@ import 'package:provider/provider.dart';
 
 import '../providers/attendance_provider.dart';
 
-/// Displays real-time attendance summary counts for all students.
 class AttendanceSummary extends StatelessWidget {
   const AttendanceSummary({super.key});
 

@@ -5,7 +5,6 @@ import '../../domain/entities/student.dart';
 import '../providers/attendance_provider.dart';
 import 'student_card.dart';
 
-/// Responsive list/grid of students using [LayoutBuilder].
 class StudentList extends StatelessWidget {
   const StudentList({super.key});
 

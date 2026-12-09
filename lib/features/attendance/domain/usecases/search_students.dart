@@ -1,7 +1,5 @@
 import '../entities/student.dart';
 
-/// Use case for filtering students by name or roll number without mutating
-/// the underlying student list.
 class SearchStudents {
   const SearchStudents();
 
