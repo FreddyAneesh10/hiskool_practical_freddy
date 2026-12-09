@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'core/auth/role_provider.dart';
 import 'core/di/injection.dart';
 import 'core/routing/app_router.dart';
+import 'core/theme/app_theme.dart';
 import 'features/attendance/presentation/providers/attendance_provider.dart';
 import 'features/notices/presentation/providers/notice_provider.dart';
 
@@ -63,16 +64,10 @@ class _SchoolAttendanceAppState extends State<SchoolAttendanceApp> {
         ),
       ],
       child: MaterialApp.router(
-        title: 'HiSkool Attendance',
+        title: 'HiSkool ERP',
         debugShowCheckedModeBanner: false,
         routerConfig: _router,
-        theme: ThemeData(
-          useMaterial3: true,
-          colorScheme: ColorScheme.fromSeed(
-            seedColor: const Color(0xFF1E3A8A),
-            brightness: Brightness.light,
-          ),
-        ),
+        theme: AppTheme.lightTheme,
       ),
     );
   }
